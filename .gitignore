@@ -1,3 +1,11 @@
-# Godot 4+ specific ignores
+# Godot cache / generated
 .godot/
-/android/
+.import/
+export.cfg
+export_presets.cfg
+
+# editor temp
+*.tmp
+
+# macOS
+.DS_Store
