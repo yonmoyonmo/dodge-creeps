@@ -1,7 +1,9 @@
 extends Node
 
 @export var mob_scene: PackedScene
+@export var special_mob_scene: PackedScene
 var score
+var special_spawned := false
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,6 +24,7 @@ func game_over():
 
 func new_game():
 	score = 0
+	special_spawned = false
 	$Player.start($StartPosition.position)
 	$StartTimer.start()
 	$HUD.update_score(score)
@@ -37,10 +40,19 @@ func _on_start_timer_timeout():
 func _on_score_timer_timeout():
 	score += 1
 	$HUD.update_score(score)
+	if score == 5 and not special_spawned and special_mob_scene:
+		special_spawned = true
+		$HUD.show_message("Special Mob!")
+		_spawn_mob(special_mob_scene, 250.0, 350.0)
 	
 func _on_mob_timer_timeout():
+	_spawn_mob(mob_scene, 150.0, 250.0)
+
+func _spawn_mob(scene: PackedScene, speed_min: float, speed_max: float) -> void:
+	if scene == null:
+		return
 	# Create a new instance of the Mob scene.
-	var mob = mob_scene.instantiate()
+	var mob = scene.instantiate()
 
 	# Choose a random location on Path2D.
 	var mob_spawn_location = $MobPath/MobSpawnLocation
@@ -57,7 +69,7 @@ func _on_mob_timer_timeout():
 	mob.rotation = direction
 
 	# Choose the velocity for the mob.
-	var velocity = Vector2(randf_range(150.0, 250.0), 0.0)
+	var velocity = Vector2(randf_range(speed_min, speed_max), 0.0)
 	mob.linear_velocity = velocity.rotated(direction)
 
 	# Spawn the mob by adding it to the Main scene.

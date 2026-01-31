@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://ddpp1urxcqi71" path="res://main.gd" id="1_0xm2m"]
 [ext_resource type="PackedScene" uid="uid://def24kvveqbs0" path="res://player.tscn" id="1_ig7tw"]
 [ext_resource type="PackedScene" uid="uid://68icsa0neeer" path="res://mob.tscn" id="2_h2yge"]
+[ext_resource type="PackedScene" uid="uid://c55161t7sxdi" path="res://special_mob.tscn" id="2_s3k1l"]
 [ext_resource type="Texture2D" uid="uid://bydsjhr3k0nrx" path="res://art/amaz.jpeg" id="3_7mycd"]
 [ext_resource type="PackedScene" uid="uid://c43bn6aa3stw1" path="res://hud.tscn" id="4_1bvp3"]
 [ext_resource type="AudioStream" uid="uid://dm0xrj8r777lk" path="res://art/gameover.wav" id="6_272bh"]
@@ -33,6 +34,7 @@ loop = true
 [node name="Main" type="Node" unique_id=140098878]
 script = ExtResource("1_0xm2m")
 mob_scene = ExtResource("2_h2yge")
+special_mob_scene = ExtResource("2_s3k1l")
 
 [node name="TextureRect" type="TextureRect" parent="." unique_id=402779307]
 anchors_preset = 15
